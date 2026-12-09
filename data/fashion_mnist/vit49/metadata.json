@@ -1,0 +1,53 @@
+{
+ "model": "vit49",
+ "classes": [
+  "T-shirt/top",
+  "Trouser",
+  "Pullover",
+  "Dress",
+  "Coat",
+  "Sandal",
+  "Shirt",
+  "Sneaker",
+  "Bag",
+  "Ankle boot"
+ ],
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 784 Pixels",
+   "dimensions": 784
+  },
+  {
+   "id": 1,
+   "title": "Encoder Block 1 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 2,
+   "title": "Encoder Block 2 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 3,
+   "title": "Encoder Block 3 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 4,
+   "title": "Final Layer — 10 Logits",
+   "dimensions": 10
+  }
+ ],
+ "axis_limit": {
+  "tsne": 127.87,
+  "umap": 20.87
+ },
+ "test_accuracy": 0.8709,
+ "errors": 1291,
+ "dataset": "fashion_mnist",
+ "image": {
+  "size": 28,
+  "channels": 1
+ }
+}

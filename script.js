@@ -1,5 +1,5 @@
-/* Fashion-MNIST embedding explorer (D3 v7)
-   data/<model>/metadata.json and data/<model>/<method>_stage<N>.json  ->  [[x, y, label], ...]
+/* Embedding explorer for Fashion-MNIST, MNIST and CIFAR-10 (D3 v7)
+   data/<dataset>/<model>/metadata.json and data/<dataset>/<model>/<method>_stage<N>.json  ->  [[x, y, label], ...]
    The page draws the coordinates exactly as exported (no re-anchoring here). Axis limits come from
    metadata.axis_limit[method]; if that is missing they are computed from the loaded points.
    Must be served over http (e.g. `python3 -m http.server`), not opened via file://. */
@@ -20,16 +20,22 @@ const cache = new Map();
 let classes = [], token = 0, nStages = 0;
 let pair = null;          // [actual, predicted] picked in the confusion matrix, or null
 let showErrors = false;   // "Show misclassified" button state
-let errs = [];            // misclassified test images: [index, true, pred, confidence, base64 28x28 pixels]
+let errs = [];            // misclassified test images: [index, true, pred, confidence, base64 pixels (H x W x C uint8)]
+let imgSize = 28, imgCh = 1, classKey = "";
+const NICE = { fashion_mnist: "Fashion-MNIST", mnist: "MNIST", cifar10: "CIFAR-10" };
 
 /* ---------- hover tooltip for misclassified points ---------- */
 const tip = d3.select("body").append("div").attr("class", "tip");
-const tipCv = tip.append("canvas").attr("width", 28).attr("height", 28).node();
+const tipCv = tip.append("canvas").attr("width", 28).attr("height", 28).node();   // resized to the dataset's image size
 const tipTxt = tip.append("div");
 const showErr = (e, m) => pair ? e[1] === pair[0] && e[2] === pair[1] : (!m.sel.size || m.sel.has(e[1]));   // e[1] actual, e[2] predicted
 function showTip(e, ev) {
-  const px = Uint8Array.from(atob(e[4]), c => c.charCodeAt(0)), g = tipCv.getContext("2d"), img = g.createImageData(28, 28);
-  for (let i = 0; i < 784; i++) { img.data[4 * i] = img.data[4 * i + 1] = img.data[4 * i + 2] = px[i]; img.data[4 * i + 3] = 255; }
+  tipCv.width = tipCv.height = imgSize;
+  const px = Uint8Array.from(atob(e[4]), c => c.charCodeAt(0)), g = tipCv.getContext("2d"), img = g.createImageData(imgSize, imgSize);
+  for (let i = 0; i < imgSize * imgSize; i++) {
+    const r = px[i * imgCh], gr = px[i * imgCh + (imgCh > 1 ? 1 : 0)], b = px[i * imgCh + (imgCh > 1 ? 2 : 0)];
+    img.data[4 * i] = r; img.data[4 * i + 1] = gr; img.data[4 * i + 2] = b; img.data[4 * i + 3] = 255;
+  }
   g.putImageData(img, 0, 0);
   tipTxt.html(`<b>Actual:</b> ${classes[e[1]]}<br><b>Predicted:</b> ${classes[e[2]]}<br><b>Confidence:</b> ${(e[3] * 100).toFixed(1)}%<br><span>test image #${e[0]}</span>`);
   tip.style("display", "flex").style("left", `${ev.pageX + 14}px`).style("top", `${ev.pageY + 14}px`);
@@ -207,16 +213,18 @@ function drawPoints(cv, pts, m) {
 
 
 /* ---------- model loading ---------- */
-async function setModel(model) {
-  const my = ++token;
+async function setModel(model, ds = d3.select("#dataset").property("value")) {
+  const my = ++token, base = `data/${ds}/${model}`;
+  d3.select("#pageTitle").text(`${NICE[ds] || ds}: layer-by-layer embeddings`);
   status.attr("class", "").text("Loading…");
   try {
     pair = null;
-    const meta = await fetchJSON(`data/${model}/metadata.json`);
+    const meta = await fetchJSON(`${base}/metadata.json`);
     if (my !== token) return;
-    if (nStages !== meta.stages.length) {                       // (re)build the layout for this many stages
-      nStages = meta.stages.length; classes = meta.classes; app.selectAll("*").remove();
-      METHODS.forEach(buildSection);
+    imgSize = (meta.image && meta.image.size) || 28; imgCh = (meta.image && meta.image.channels) || 1;
+    if (nStages !== meta.stages.length || classKey !== meta.classes.join("|")) {   // (re)build for this many stages / these classes
+      nStages = meta.stages.length; classes = meta.classes; classKey = classes.join("|"); app.selectAll("*").remove();
+      METHODS.forEach(m => { m.sel = [...(m.sel || [])]; buildSection(m); });
     }
 
     METHODS.forEach(m => m.panels.forEach((p, i) => {          // "Encoder Block 1 — 49 CLS Features" -> two lines
@@ -224,10 +232,10 @@ async function setModel(model) {
       p.t1.text(a); p.t2.text(b); p.pts = null;
     }));
 
-    errs = await fetchJSON(`data/${model}/errors.json`).catch(() => []);   // missing file -> no crosses
+    errs = await fetchJSON(`${base}/errors.json`).catch(() => []);   // missing file -> no crosses
     if (my !== token) return;
     await Promise.all(METHODS.map(async m => {
-      const all = await Promise.all(m.panels.map((p, i) => fetchJSON(`data/${model}/${m.id}_stage${i}.json`)));
+      const all = await Promise.all(m.panels.map((p, i) => fetchJSON(`${base}/${m.id}_stage${i}.json`)));
       if (my !== token) return;
       m.panels.forEach((p, i) => p.pts = all[i]);
 
@@ -255,5 +263,6 @@ d3.select("#showErr").on("click", function () {
   drawMatrix();
 });
 d3.select("#model").on("change", e => setModel(e.target.value));
+d3.select("#dataset").on("change", () => setModel(d3.select("#model").property("value")));
 window.addEventListener("resize", () => METHODS.forEach(m => m.panels && redraw(m)));
 setModel(d3.select("#model").property("value"));

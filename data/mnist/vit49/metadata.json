@@ -1,0 +1,53 @@
+{
+ "model": "vit49",
+ "dataset": "mnist",
+ "classes": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ],
+ "image": {
+  "size": 28,
+  "channels": 1
+ },
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 784 Pixels",
+   "dimensions": 784
+  },
+  {
+   "id": 1,
+   "title": "Encoder Block 1 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 2,
+   "title": "Encoder Block 2 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 3,
+   "title": "Encoder Block 3 — 49 CLS Features",
+   "dimensions": 49
+  },
+  {
+   "id": 4,
+   "title": "Final Layer — 10 Logits",
+   "dimensions": 10
+  }
+ ],
+ "axis_limit": {
+  "tsne": 127.57,
+  "umap": 23.67
+ },
+ "test_accuracy": 0.9795,
+ "errors": 205
+}

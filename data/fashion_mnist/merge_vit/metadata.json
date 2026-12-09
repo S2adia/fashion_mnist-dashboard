@@ -1,0 +1,58 @@
+{
+ "model": "merge_vit",
+ "classes": [
+  "T-shirt/top",
+  "Trouser",
+  "Pullover",
+  "Dress",
+  "Coat",
+  "Sandal",
+  "Shirt",
+  "Sneaker",
+  "Bag",
+  "Ankle boot"
+ ],
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 784 Pixels",
+   "dimensions": 784
+  },
+  {
+   "id": 1,
+   "title": "Block 1 — 8 tokens (mean), 49 Features",
+   "dimensions": 49
+  },
+  {
+   "id": 2,
+   "title": "Block 2 — 4 tokens (mean), 49 Features",
+   "dimensions": 49
+  },
+  {
+   "id": 3,
+   "title": "Block 3 — 2 tokens (mean), 49 Features",
+   "dimensions": 49
+  },
+  {
+   "id": 4,
+   "title": "Block 4 — 1 token, 49 Features",
+   "dimensions": 49
+  },
+  {
+   "id": 5,
+   "title": "Final Layer — 10 Logits",
+   "dimensions": 10
+  }
+ ],
+ "axis_limit": {
+  "tsne": 142.58,
+  "umap": 24.76
+ },
+ "test_accuracy": 0.8857,
+ "errors": 1143,
+ "dataset": "fashion_mnist",
+ "image": {
+  "size": 28,
+  "channels": 1
+ }
+}

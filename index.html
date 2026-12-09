@@ -3,19 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fashion-MNIST Embedding Explorer</title>
+  <title>Embedding Explorer: Fashion-MNIST, MNIST, CIFAR-10</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 </head>
 <body>
   <header>
-    <h1>Fashion-MNIST: layer-by-layer embeddings</h1>
+    <h1 id="pageTitle">Fashion-MNIST: layer-by-layer embeddings</h1>
+    <label>Dataset
+      <select id="dataset">
+        <option value="fashion_mnist">Fashion-MNIST</option>
+        <option value="mnist">MNIST</option>
+        <option value="cifar10">CIFAR-10</option>
+      </select>
+    </label>
     <label>Model
       <select id="model">
         <option value="cnn">CNN</option>
         <option value="mlp">MLP</option>
-        <option value="transformer">Transformer</option>
-        <option value="logit_vit">Logit-ViT (d=10)</option>
+        <option value="vit49">ViT-49d (zero CLS)</option>
+        <option value="merge_vit">Merge-ViT (no CLS)</option>
       </select>
     </label>
     <button id="showErr" class="toggle" aria-pressed="false">Show misclassified</button>

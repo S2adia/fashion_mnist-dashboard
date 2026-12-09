@@ -1,0 +1,48 @@
+{
+ "model": "mlp",
+ "classes": [
+  "T-shirt/top",
+  "Trouser",
+  "Pullover",
+  "Dress",
+  "Coat",
+  "Sandal",
+  "Shirt",
+  "Sneaker",
+  "Bag",
+  "Ankle boot"
+ ],
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 784 Pixels",
+   "dimensions": 784
+  },
+  {
+   "id": 1,
+   "title": "Hidden Layer 1 — 1024 Features",
+   "dimensions": 1024
+  },
+  {
+   "id": 2,
+   "title": "Hidden Layer 2 — 256 Features",
+   "dimensions": 256
+  },
+  {
+   "id": 3,
+   "title": "Hidden Layer 3 — 128 Features",
+   "dimensions": 128
+  }
+ ],
+ "axis_limit": {
+  "tsne": 158.77,
+  "umap": 24.4
+ },
+ "test_accuracy": 0.8931,
+ "errors": 1069,
+ "dataset": "fashion_mnist",
+ "image": {
+  "size": 28,
+  "channels": 1
+ }
+}

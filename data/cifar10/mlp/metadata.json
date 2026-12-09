@@ -1,0 +1,48 @@
+{
+ "model": "mlp",
+ "dataset": "cifar10",
+ "classes": [
+  "airplane",
+  "automobile",
+  "bird",
+  "cat",
+  "deer",
+  "dog",
+  "frog",
+  "horse",
+  "ship",
+  "truck"
+ ],
+ "image": {
+  "size": 32,
+  "channels": 3
+ },
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 3072 Pixels",
+   "dimensions": 3072
+  },
+  {
+   "id": 1,
+   "title": "Hidden Layer 1 — 1024 Features",
+   "dimensions": 1024
+  },
+  {
+   "id": 2,
+   "title": "Hidden Layer 2 — 256 Features",
+   "dimensions": 256
+  },
+  {
+   "id": 3,
+   "title": "Hidden Layer 3 — 128 Features",
+   "dimensions": 128
+  }
+ ],
+ "axis_limit": {
+  "tsne": 94.1,
+  "umap": 9.3
+ },
+ "test_accuracy": 0.5357,
+ "errors": 4643
+}

@@ -1,0 +1,50 @@
+{
+ "model": "cnn",
+ "dataset": "cifar10",
+ "classes": [
+  "airplane",
+  "automobile",
+  "bird",
+  "cat",
+  "deer",
+  "dog",
+  "frog",
+  "horse",
+  "ship",
+  "truck"
+ ],
+ "image": {
+  "size": 32,
+  "channels": 3
+ },
+ "stages": [
+  {
+   "id": 0,
+   "title": "Original Data — 3072 Pixels",
+   "dimensions": 3072
+  },
+  {
+   "id": 1,
+   "title": "Conv Block 1 — 7200 Features",
+   "dimensions": 7200,
+   "note": "t-SNE on the first 50 principal components"
+  },
+  {
+   "id": 2,
+   "title": "Conv Block 2 — 2304 Features",
+   "dimensions": 2304,
+   "note": "t-SNE on the first 50 principal components"
+  },
+  {
+   "id": 3,
+   "title": "Hidden Layer — 128 Features",
+   "dimensions": 128
+  }
+ ],
+ "axis_limit": {
+  "tsne": 110.65,
+  "umap": 14.03
+ },
+ "test_accuracy": 0.8207,
+ "errors": 1793
+}
